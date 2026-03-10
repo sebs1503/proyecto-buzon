@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buzón CUC Escucha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f0f4ff;
+  --surface: #ffffff;
+  --primary: #1a3a6b;
+  --accent: #e8b84b;
+  --text: #1c1c2e;
+  --muted: #6b7280;
+  --border: #d1d9f0;
+  --radius: 12px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: var(--primary);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 12px rgba(26,58,107,0.3);
+}
+
+.header-brand { display: flex; align-items: center; gap: 0.9rem; }
+
+.header-icon {
+  width: 38px; height: 38px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+
+.header-name { display: flex; flex-direction: column; }
+.header-name span:first-child { font-family: 'DM Serif Display', Georgia, serif; font-size: 1.1rem; color: #fff; line-height: 1.2; }
+.header-name span:last-child { font-size: 0.68rem; color: rgba(255,255,255,0.55); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.header-badge {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.8);
+  font-size: 0.7rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+}
+
+main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 3rem 1.5rem; }
+.card-wrap { width: 100%; max-width: 640px; }
+
+.intro { text-align: center; margin-bottom: 2.5rem; animation: fadeUp 0.7s ease both; }
+.intro-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: var(--accent); color: var(--primary);
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 20px; margin-bottom: 1.2rem;
+}
+.intro h1 { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(1.8rem, 5vw, 2.6rem); color: var(--primary); line-height: 1.2; margin-bottom: 0.8rem; }
+.intro p { font-size: 1rem; color: var(--muted); line-height: 1.7; max-width: 48ch; margin: 0 auto; }
+
+.card {
+  background: var(--surface); border-radius: 20px; padding: 2.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.04), 0 20px 40px rgba(26,58,107,0.08);
+  border: 1px solid var(--border);
+  animation: fadeUp 0.7s 0.15s ease both;
+}
+
+.card-header { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
+.card-header-icon { width: 40px; height: 40px; background: #eef1ff; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+.card-header-text h2 { font-size: 1rem; font-weight: 600; color: var(--primary); }
+.card-header-text p { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.field { display: flex; flex-direction: column; gap: 0.4rem; }
+.field.full { grid-column: 1 / -1; }
+
+label { font-size: 0.8rem; font-weight: 600; color: var(--text); letter-spacing: 0.02em; }
+.required-star { color: var(--accent); margin-left: 2px; }
+
+input, select, textarea {
+  font-family: 'DM Sans', sans-serif; font-size: 0.92rem; color: var(--text);
+  background: #f8f9fc; border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 0.75rem 1rem; outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s; width: 100%;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(26,58,107,0.08); }
+input::placeholder, textarea::placeholder { color: #b0b7c9; }
+select { appearance: none; cursor: pointer; }
+.select-wrap { position: relative; }
+.select-wrap::after { content: '▾'; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: 0.9rem; }
+textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+.field-hint { font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }
+.char-count { font-size: 0.7rem; color: var(--muted); text-align: right; margin-top: 0.2rem; }
+
+.btn-submit {
+  margin-top: 1.8rem; width: 100%; padding: 1rem;
+  background: var(--primary); color: #fff; border: none; border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem; letter-spacing: 0.02em;
+}
+.btn-submit:hover { background: #0f2a52; box-shadow: 0 8px 20px rgba(26,58,107,0.25); transform: translateY(-1px); }
+.btn-submit:active { transform: translateY(0); }
+
+.success-state { display: none; text-align: center; padding: 2rem 1rem; animation: fadeUp 0.5s ease both; }
+.success-icon { width: 72px; height: 72px; background: #dcfce7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem; }
+.success-state h3 { font-family: 'DM Serif Display', Georgia, serif; font-size: 1.6rem; color: var(--primary); margin-bottom: 0.6rem; }
+.success-state p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem; }
+.btn-reset { background: none; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 0.7rem 1.8rem; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--muted); cursor: pointer; transition: border-color 0.2s, color 0.2s; }
+.btn-reset:hover { border-color: var(--primary); color: var(--primary); }
+
+footer { text-align: center; padding: 1.5rem; font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--border); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 560px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .card { padding: 1.8rem 1.4rem; }
+  .header-badge { display: none; }
+}
+  </style>
+</head>
+<body>
+
+<header>
+<div class="header-brand">
+<div class="header-icon">📬</div>
+<div class="header-name">
+<span>Buzón CUC Escucha</span>
+<span>Corporación Universidad de la Costa</span>
+</div>
+</div>
+<span class="header-badge">Facultad de Ingeniería</span>
+</header>
+
+<main>
+<div class="card-wrap">
+<div class="intro">
+<div class="intro-chip">📣 Tu voz importa</div>
+<h1>Comparte tu sugerencia<br/>con la Facultad</h1>
+<p>La Facultad de Ingeniería quiere escucharte. Cuéntanos cómo mejorar tu experiencia en bienestar, servicios, clases o inclusión.</p>
+</div>
+
+<div class="card">
+<div class="card-header">
+<div class="card-header-icon">✏️</div>
+<div class="card-header-text">
+<h2>Formulario de sugerencias</h2>
+<p>Todos los campos marcados con <span style="color:#e8b84b">★</span> son requeridos</p>
+</div>
+</div>
+
+<form id="suggestion-form">
+<div class="form-grid">
+
+<div class="field full">
+<label for="nombre">Nombre completo <span class="required-star">★</span></label>
+<input type="text" id="nombre" name="nombre" placeholder="Ej. María García López" required />
+</div>
+
+<div class="field full">
+<label for="correo">Correo institucional <span class="required-star">★</span></label>
+<input type="email" id="correo" name="correo" placeholder="nombre@cuc.edu.co" required />
+<span class="field-hint">Usa tu correo institucional @cuc.edu.co</span>
+</div>
+
+<div class="field full">
+<label for="programa">Programa académico <span class="required-star">★</span></label>
+<div class="select-wrap">
+<select id="programa" name="programa" required>
+<option value="" disabled selected>Selecciona tu programa</option>
+<option>Ingeniería de Sistemas</option>
+<option>Ingeniería Civil</option>
+<option>Ingeniería Industrial</option>
+<option>Ingeniería Electrónica</option>
+<option>Ingeniería Ambiental</option>
+<option>Otro programa</option>
+</select>
+</div>
+</div>
+
+<div class="field full">
+<label for="mensaje">Mensaje <span class="required-star">★</span></label>
+<textarea id="mensaje" name="mensaje" maxlength="600" placeholder="Escribe tu sugerencia con el mayor detalle posible." oninput="updateCount(this)" required></textarea>
+<div class="char-count"><span id="count">0</span> / 600 caracteres</div>
+</div>
+
+</div>
+<button type="submit" class="btn-submit">📬 Enviar sugerencia</button>
+</form>
+
+<div class="success-state" id="success">
+<div class="success-icon">✅</div>
+<h3>¡Gracias por escribirnos!</h3>
+<p>Tu sugerencia ha sido recibida. La Facultad de Ingeniería la tendrá en cuenta para mejorar tu experiencia universitaria.</p>
+<button class="btn-reset" onclick="resetForm()">Enviar otra sugerencia</button>
+</div>
+
+</div>
+</div>
+</main>
+
+<footer>
+© 2025 Corporación Universidad de la Costa · Buzón CUC Escucha · Facultad de Ingeniería
+</footer>
+
+<script>
+function updateCount(el){
+document.getElementById('count').textContent = el.value.length;
+}
+
+document.getElementById('suggestion-form').addEventListener('submit', function(e){
+e.preventDefault();
+document.getElementById('suggestion-form').style.display='none';
+document.getElementById('success').style.display='block';
+});
+
+function resetForm(){
+document.getElementById('suggestion-form').reset();
+document.getElementById('count').textContent='0';
+document.getElementById('suggestion-form').style.display='block';
+document.getElementById('success').style.display='none';
+}
+</script>
+
+</body>
+</html>
