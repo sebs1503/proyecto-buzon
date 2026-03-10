@@ -176,6 +176,20 @@ footer { text-align: center; padding: 1.5rem; font-size: 0.75rem; color: var(--m
 <div class="form-grid">
 
 <div class="field full">
+  <label for="semestre">Semestre actual <span class="required-star">★</span></label>
+  <div class="select-wrap">
+    <select id="semestre" name="semestre" required>
+      <option value="" disabled selected>Selecciona tu semestre</option>
+      <option>1° Semestre</option>
+      <option>2° Semestre</option>
+      <option>3° Semestre</option>
+      <option>4° Semestre</option>
+      <option>5° o superior</option>
+    </select>
+  </div>
+</div>
+
+<div class="field full">
 <label for="nombre">Nombre completo <span class="required-star">★</span></label>
 <input type="text" id="nombre" name="nombre" placeholder="Ej. María García López" required />
 </div>
